@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>In Nova öffnen</title>
+    <meta property="og:title" content="In Nova öffnen" />
+    <meta
+      property="og:description"
+      content="Dieser Link öffnet das Spiel direkt in Nova."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0b0b10" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0b10;
+        --card: #14141d;
+        --border: #2a2a3a;
+        --text: #f2f2f7;
+        --muted: #a1a1b5;
+        --accent: #8b5cf6;
+        --accent-hover: #7c4df0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 50% 0%, #2b1d4d 0%, transparent 55%),
+          var(--bg);
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      main {
+        width: 100%;
+        max-width: 440px;
+        padding: 36px 32px;
+        text-align: center;
+        background: color-mix(in srgb, var(--card) 92%, transparent);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
+      }
+
+      .logo {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 20px;
+        font-size: 32px;
+        font-weight: 800;
+        color: #fff;
+        background: linear-gradient(135deg, #a78bfa, #6d28d9);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgb(139 92 246 / 35%);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .game {
+        margin: 0 0 24px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #c4b5fd;
+        overflow-wrap: anywhere;
+      }
+
+      .game:empty {
+        display: none;
+      }
+
+      .button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 20px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        text-decoration: none;
+        background: var(--accent);
+        border-radius: 12px;
+        transition:
+          background 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      .button:hover {
+        background: var(--accent-hover);
+      }
+
+      .button:active {
+        transform: scale(0.98);
+      }
+
+      .button[aria-disabled="true"] {
+        pointer-events: none;
+        opacity: 0.5;
+      }
+
+      .hint {
+        margin: 16px 0 0;
+        padding: 12px 14px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #fcd34d;
+        background: rgb(252 211 77 / 8%);
+        border: 1px solid rgb(252 211 77 / 22%);
+        border-radius: 10px;
+      }
+
+      .small {
+        margin: 18px 0 0;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo" aria-hidden="true">N</div>
+      <h1 id="heading">In Nova öffnen</h1>
+      <p id="game" class="game"></p>
+      <a id="open" class="button" href="#" aria-disabled="true">
+        In Nova öffnen
+      </a>
+      <p id="hint" class="hint" hidden></p>
+      <p class="small">
+        Der Link öffnet die Spielseite in Nova. Falls sich Nova nicht öffnet,
+        ist es auf diesem PC nicht installiert.
+      </p>
+    </main>
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const shop = (params.get("shop") || "").replace(/[^a-z0-9_-]/gi, "");
+        const objectId = (params.get("objectId") || "").replace(
+          /[^a-z0-9_-]/gi,
+          ""
+        );
+        const title = (params.get("title") || "").slice(0, 120);
+
+        const heading = document.getElementById("heading");
+        const game = document.getElementById("game");
+        const open = document.getElementById("open");
+        const hint = document.getElementById("hint");
+
+        if (title) {
+          document.title = `${title} – Nova`;
+          heading.textContent = "Spiel in Nova öffnen";
+          game.textContent = title;
+        }
+
+        if (!shop || !objectId) {
+          hint.hidden = false;
+          hint.textContent =
+            "Dieser Link ist unvollständig. Bitte den Link erneut kopieren.";
+          return;
+        }
+
+        const deepLink = `hydralauncher://game?${new URLSearchParams({
+          shop,
+          objectId,
+          title,
+        }).toString()}`;
+
+        open.href = deepLink;
+        open.removeAttribute("aria-disabled");
+
+        let opened = false;
+        const markOpened = () => {
+          opened = true;
+        };
+
+        window.addEventListener("blur", markOpened);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) markOpened();
+        });
+
+        const attempt = () => {
+          try {
+            window.location.href = deepLink;
+          } catch {
+            // Ignore and let the button handle it.
+          }
+        };
+
+        open.addEventListener("click", (event) => {
+          event.preventDefault();
+          attempt();
+        });
+
+        window.setTimeout(attempt, 250);
+
+        window.setTimeout(() => {
+          if (opened) return;
+
+          hint.hidden = false;
+          hint.textContent =
+            "Nova hat sich nicht geöffnet. Klicke auf den Button – oder installiere Nova auf diesem PC.";
+        }, 1800);
+      })();
+    </script>
+  </body>
+</html>
