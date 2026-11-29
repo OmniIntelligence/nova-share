@@ -1,7 +1,7 @@
-{
-  "version": "4.4.2",
-  "installer": "https://github.com/OmniIntelligence/nova-share/releases/download/v4.4.2/Nova-4.4.2-Setup.exe",
-  "sha256": "543e6634d8194d18c8b15bcbd407665e605c987de136c1cff0d94a58478ba0f4",
-  "notes": "FileKeeper-Fix, stabilere Downloads, GPU-/RAM-Optimierungen und Update-Benachrichtigungen.",
-  "mandatory": false
+﻿{
+    "version":  "4.4.3",
+    "installer":  "https://github.com/OmniIntelligence/nova-share/releases/download/v4.4.2/Nova-4.4.2-Setup.exe",
+    "sha256":  "543e6634d8194d18c8b15bcbd407665e605c987de136c1cff0d94a58478ba0f4",
+    "notes":  "Test der Remote-Update-Benachrichtigung.",
+    "mandatory":  false
 }
