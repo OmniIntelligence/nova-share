@@ -2,6 +2,6 @@
   "version": "4.4.2",
   "installer": "https://github.com/OmniIntelligence/nova-share/releases/download/v4.4.2/Nova-4.4.2-Setup.exe",
   "sha256": "543e6634d8194d18c8b15bcbd407665e605c987de136c1cff0d94a58478ba0f4",
-  "notes": "FileKeeper-Fix, stabilere Downloads, GPU-/RAM-Optimierungen und Update-Benachrichtigungen.",
+  "notes": "FileKeeper-Fix, stabilere Downloads und GPU-/RAM-Optimierungen. Falls Windows SmartScreen fragt: „Weitere Informationen“ → „Trotzdem ausführen“.",
   "mandatory": false
 }
