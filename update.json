@@ -1,7 +1,7 @@
 ﻿{
-  "version": "4.4.4",
-  "installer": "https://github.com/OmniIntelligence/nova-share/releases/download/v4.4.4/Nova-4.4.4-Setup.exe",
-  "sha256": "bf82728098ee87ee15f03bcf2325e12d11ac2d7b7f23945076cac9a7bf996fc7",
-  "notes": "VR-Center im Hydra-Look mit VR-Spiele-Browser (Nur VR / VR-fähig), Suche, Sortierung und Mehr-laden. Meta Quest 3 per USB-C, Air-Link-Warnung und SteamVR-Start. Außerdem FileKeeper-Fix, GPU-/RAM-Optimierungen und Update-Benachrichtigungen. Falls Windows SmartScreen fragt: „Weitere Informationen“ → „Trotzdem ausführen“.",
+  "version": "4.4.5",
+  "installer": "https://github.com/OmniIntelligence/nova-share/releases/download/v4.4.5/Nova-4.4.5-Setup.exe",
+  "sha256": "531b85b9a8ef947ce91c4708819522595c1f61e45eed0123ec5331074d7d897b",
+  "notes": "VR-Suche und Katalog-Pagination, Quest-Native-Apps per SideQuest/ADB (APK installieren und direkt auf der Brille starten), bessere VR-Spiele-Erkennung und Kabel-/Air-Link-Hinweise. Außerdem FileKeeper-Fix, GPU-/RAM-Optimierungen und Update-Benachrichtigungen. Falls Windows SmartScreen fragt: „Weitere Informationen“ → „Trotzdem ausführen“.",
   "mandatory": false
 }
