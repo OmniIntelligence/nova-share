@@ -1,7 +1,7 @@
 ﻿{
-  "version": "4.4.3",
-  "installer": "https://github.com/OmniIntelligence/nova-share/releases/download/v4.4.3/Nova-4.4.3-Setup.exe",
-  "sha256": "f7e2c5e695e9e02455c8dc50b7f58030ffff5fb393fb441e8a4ae9df39874d6d",
-  "notes": "VR-Center für Meta Quest 3 über USB-C: SteamVR-Start, VR-Spiele-Erkennung und 62 Download-Quellen. Außerdem FileKeeper-Fix, GPU-/RAM-Optimierungen und Update-Benachrichtigungen. Falls Windows SmartScreen fragt: „Weitere Informationen“ → „Trotzdem ausführen“.",
+  "version": "4.4.4",
+  "installer": "https://github.com/OmniIntelligence/nova-share/releases/download/v4.4.4/Nova-4.4.4-Setup.exe",
+  "sha256": "bf82728098ee87ee15f03bcf2325e12d11ac2d7b7f23945076cac9a7bf996fc7",
+  "notes": "VR-Center im Hydra-Look mit VR-Spiele-Browser (Nur VR / VR-fähig), Suche, Sortierung und Mehr-laden. Meta Quest 3 per USB-C, Air-Link-Warnung und SteamVR-Start. Außerdem FileKeeper-Fix, GPU-/RAM-Optimierungen und Update-Benachrichtigungen. Falls Windows SmartScreen fragt: „Weitere Informationen“ → „Trotzdem ausführen“.",
   "mandatory": false
 }
