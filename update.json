@@ -1,7 +1,7 @@
 ﻿{
-  "version": "4.4.6",
-  "installer": "https://github.com/OmniIntelligence/nova-share/releases/download/v4.4.6/Nova-4.4.6-Setup.exe",
-  "sha256": "f54a91e28b7d1568c46e130cb79337c591423d7cf1bdbf9cf32ecc62ebc2b1d0",
-  "notes": "Discord Rich Presence für jedes Spiel – abschaltbar pro Spiel, gleichzeitig für Discord und Vencord/Vesktop. VR-Seite jetzt klar getrennt: Nova läuft flach auf einer virtuellen Leinwand, nur Spiele starten in 360°. Dazu VR-Suche, Katalog-Pagination und Quest-Native-Apps per SideQuest/ADB. Falls Windows SmartScreen fragt: „Weitere Informationen“ → „Trotzdem ausführen“.",
+  "version": "4.4.7",
+  "installer": "https://github.com/OmniIntelligence/nova-share/releases/download/v4.4.7/Nova-4.4.7-Setup.exe",
+  "sha256": "986a31f7501776c82ad06550a7fc5977c4f8f63517efc35ecd32ed423984c870",
+  "notes": "VR-Fix: Nova prüft vor dem Start, ob Quest Link wirklich streamt, startet Quest Link (PC-App + Brille per ADB) automatisch und verhindert so den OpenXR-Fehler. Danach startet SteamVR das Spiel erst, wenn die Brille wirklich verbunden ist. Dazu Discord Rich Presence, VR-Suche und Quest-Native-Apps. Falls Windows SmartScreen fragt: „Weitere Informationen“ → „Trotzdem ausführen“.",
   "mandatory": false
 }
